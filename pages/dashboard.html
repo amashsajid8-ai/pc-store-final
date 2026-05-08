@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CoreMart Admin Dashboard — manage stock, view analytics and track your orders.">
+  <title>Dashboard — CoreMart</title>
+  <link rel="stylesheet" href="../cssFile/globalStyles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- ═══════════════ NAVBAR ═══════════════ -->
+<nav>
+  <a href="../index.html" id="logo">⚡ CoreMart</a>
+  <ul id="nav-menu">
+    <li><a href="../index.html">Home</a></li>
+    <li class="dropdown">
+      <a href="products.html">Products ▾</a>
+      <ul class="dropdown-menu">
+        <li><a href="products.html?cat=cpu">CPUs</a></li>
+        <li><a href="products.html?cat=gpu">GPUs</a></li>
+        <li><a href="products.html?cat=ram">RAM</a></li>
+        <li><a href="products.html?cat=storage">Storage</a></li>
+        <li><a href="products.html?cat=motherboard">Motherboards</a></li>
+        <li><a href="products.html?cat=psu">Power Supplies</a></li>
+      </ul>
+    </li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="dashboard.html" class="nav-active">Dashboard</a></li>
+  </ul>
+  <div>
+    <a href="cart.html">🛒 <span id="cart-badge"></span></a>
+    <button id="theme-btn" class="border-button sm-button" onclick="toggleDarkMode()">🌙 Dark</button>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  </div>
+</nav>
+
+<!-- ═══════════════ PAGE ═══════════════ -->
+<div class="page">
+
+  <!-- WELCOME BANNER -->
+  <div class="welcome-banner">
+    <div>
+      <h1>👋 Welcome back, John!</h1>
+      <p>Member since January 2024 · Gold Member · Last login: Today, 9:42 AM</p>
+    </div>
+    <div>
+      <a href="products.html"><button class="border-button">Browse Products</button></a>
+      <a href="cart.html"><button data-accent>View Cart</button></a>
+    </div>
+  </div>
+
+  <!-- ── QUICK ACTION CARDS ───────────────────────────────── -->
+  <h2 class="dash-section-title">⚡ Stock Management</h2>
+  <p class="dash-section-sub">Manage your inventory with quick one-click actions</p>
+
+  <div class="quick-actions-grid">
+
+    <div class="quick-action-card view-card" id="btn-view-stock" onclick="showStockPanel('view')">
+      <div class="qa-icon">📦</div>
+      <div class="qa-body">
+        <h3>View All Stock</h3>
+        <p>Browse the complete inventory database</p>
+      </div>
+      <div class="qa-arrow">→</div>
+    </div>
+
+    <div class="quick-action-card insert-card" id="btn-insert-stock" onclick="showStockPanel('insert')">
+      <div class="qa-icon">➕</div>
+      <div class="qa-body">
+        <h3>Insert New Stock</h3>
+        <p>Add a new product to the inventory</p>
+      </div>
+      <div class="qa-arrow">→</div>
+    </div>
+
+    <div class="quick-action-card update-card" id="btn-update-stock" onclick="showStockPanel('update')">
+      <div class="qa-icon">✏️</div>
+      <div class="qa-body">
+        <h3>Update Stock</h3>
+        <p>Modify existing product details or quantity</p>
+      </div>
+      <div class="qa-arrow">→</div>
+    </div>
+
+    <div class="quick-action-card delete-card" id="btn-delete-stock" onclick="showStockPanel('delete')">
+      <div class="qa-icon">🗑️</div>
+      <div class="qa-body">
+        <h3>Delete Stock</h3>
+        <p>Remove a product from the inventory</p>
+      </div>
+      <div class="qa-arrow">→</div>
+    </div>
+
+  </div>
+
+  <!-- STOCK DYNAMIC PANEL -->
+  <div id="stock-panel" class="stock-panel" style="display:none;"></div>
+
+  <!-- ── STAT CARDS ───────────────────────────────────────── -->
+  <h2 class="dash-section-title">📊 Overview</h2>
+  <div class="card-container stat-cards">
+    <div class="card stat-card blue">
+      <div class="stat-icon">📦</div>
+      <h3>14</h3>
+      <p>Total Orders</p>
+    </div>
+    <div class="card stat-card orange">
+      <div class="stat-icon">❤️</div>
+      <h3>7</h3>
+      <p>Wishlist Items</p>
+    </div>
+    <div class="card stat-card green">
+      <div class="stat-icon">💰</div>
+      <h3>$4,280</h3>
+      <p>Total Spent</p>
+    </div>
+    <div class="card stat-card gold">
+      <div class="stat-icon">⭐</div>
+      <h3>Gold</h3>
+      <p>Membership Tier</p>
+    </div>
+    <div class="card stat-card blue">
+      <div class="stat-icon">🛒</div>
+      <h3>248</h3>
+      <p>Total Stock Items</p>
+    </div>
+    <div class="card stat-card green">
+      <div class="stat-icon">📈</div>
+      <h3>92%</h3>
+      <p>Stock Availability</p>
+    </div>
+  </div>
+
+  <!-- ── CHARTS ────────────────────────────────────────────── -->
+  <h2 class="dash-section-title">📈 Stock Analytics</h2>
+
+  <div class="charts-grid">
+    <div class="chart-card">
+      <h3>Stock by Category</h3>
+      <p>Units available per product category</p>
+      <div class="chart-wrap">
+        <canvas id="stockBarChart"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <h3>Stock Distribution</h3>
+      <p>Percentage share of each category</p>
+      <div class="chart-wrap">
+        <canvas id="stockDoughnutChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="charts-grid single-chart">
+    <div class="chart-card">
+      <h3>Monthly Sales Trend — 2026</h3>
+      <p>Total revenue generated each month</p>
+      <div class="chart-wrap">
+        <canvas id="salesLineChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── RECENT ORDERS TABLE ──────────────────────────────── -->
+  <h2 class="dash-section-title">🧾 Recent Orders</h2>
+  <div class="table-container">
+    <table class="orders-table">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Product</th>
+          <th>Category</th>
+          <th>Date</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>#CM-10042</td><td>Intel Core i9-13900K</td><td>CPU</td>
+          <td>Apr 20, 2026</td><td>$579.00</td>
+          <td><span class="badge badge-green">Delivered</span></td>
+          <td><button class="tiny-button border-button">Track</button></td>
+        </tr>
+        <tr>
+          <td>#CM-10038</td><td>NVIDIA RTX 4080 Super</td><td>GPU</td>
+          <td>Apr 15, 2026</td><td>$999.00</td>
+          <td><span class="badge badge-green">Delivered</span></td>
+          <td><button class="tiny-button border-button">Track</button></td>
+        </tr>
+        <tr>
+          <td>#CM-10035</td><td>G.Skill Trident Z5 32GB</td><td>RAM</td>
+          <td>Apr 10, 2026</td><td>$189.00</td>
+          <td><span class="badge badge-yellow">Shipped</span></td>
+          <td><button class="tiny-button border-button">Track</button></td>
+        </tr>
+        <tr>
+          <td>#CM-10029</td><td>Samsung 990 Pro 2TB</td><td>Storage</td>
+          <td>Apr 4, 2026</td><td>$229.00</td>
+          <td><span class="badge badge-yellow">Shipped</span></td>
+          <td><button class="tiny-button border-button">Track</button></td>
+        </tr>
+        <tr>
+          <td>#CM-10021</td><td>ASUS ROG Maximus Z790</td><td>Motherboard</td>
+          <td>Mar 28, 2026</td><td>$599.00</td>
+          <td><span class="badge badge-red">Processing</span></td>
+          <td><button class="tiny-button border-button">Track</button></td>
+        </tr>
+        <tr>
+          <td>#CM-10014</td><td>Corsair RM1000x PSU</td><td>PSU</td>
+          <td>Mar 20, 2026</td><td>$185.00</td>
+          <td><span class="badge badge-green">Delivered</span></td>
+          <td><button class="tiny-button border-button">Track</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── QUICK LINKS ───────────────────────────────────────── -->
+  <h2 class="dash-section-title">🔗 Quick Links</h2>
+  <div class="quick-links-grid">
+    <a href="products.html"              class="quick-link-item">🖥️ All Products</a>
+    <a href="products.html?cat=cpu"      class="quick-link-item">⚙️ CPUs</a>
+    <a href="products.html?cat=gpu"      class="quick-link-item">🎮 GPUs</a>
+    <a href="products.html?cat=ram"      class="quick-link-item">💾 RAM</a>
+    <a href="products.html?cat=storage"  class="quick-link-item">💿 Storage</a>
+    <a href="products.html?cat=motherboard" class="quick-link-item">🔌 Motherboards</a>
+    <a href="products.html?cat=psu"      class="quick-link-item">⚡ PSUs</a>
+    <a href="cart.html"                  class="quick-link-item">🛒 My Cart</a>
+    <a href="services.html"              class="quick-link-item">🔧 Services</a>
+    <a href="contact.html"               class="quick-link-item">📞 Contact</a>
+    <a href="login.html"                 class="quick-link-item">🔑 Login</a>
+    <a href="signup.html"                class="quick-link-item">📝 Sign Up</a>
+  </div>
+
+  <!-- ── ACCOUNT SETTINGS ─────────────────────────────────── -->
+  <h2 class="dash-section-title settings-section">⚙️ Account Settings</h2>
+  <div class="settings-box">
+    <form onsubmit="event.preventDefault();showToast('✅ Settings saved!');">
+      <div>
+        <label for="acc-name">Display Name</label>
+        <input type="text" id="acc-name" value="John Doe">
+      </div>
+      <div>
+        <label for="acc-email">Email</label>
+        <input type="email" id="acc-email" value="john.doe@example.com">
+      </div>
+      <div>
+        <label for="acc-newpass">New Password</label>
+        <input type="password" id="acc-newpass" placeholder="Leave blank to keep current">
+      </div>
+      <button type="submit">Save Changes</button>
+    </form>
+  </div>
+
+</div><!-- end .page -->
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="footer-container">
+    <div>
+      <h1>⚡ CoreMart</h1>
+      <p>Your trusted source for premium PC components.</p>
+    </div>
+    <div>
+      <h2>Quick Links</h2>
+      <a href="../index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div>
+      <h2>Account</h2>
+      <a href="login.html">Login</a>
+      <a href="signup.html">Sign Up</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="cart.html">Cart</a>
+    </div>
+  </div>
+  <p>© 2026 CoreMart. All rights reserved.</p>
+</footer>
+
+<script src="../jsFile/jsFunctions.js"></script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   STOCK DATA (simulated database)
+═══════════════════════════════════════════════════════════ */
+const stockData = [
+  { id:'STK-001', name:'Intel Core i9-13900K',   category:'CPU',         qty:42, price:579  },
+  { id:'STK-002', name:'AMD Ryzen 9 7950X',       category:'CPU',         qty:33, price:699  },
+  { id:'STK-003', name:'NVIDIA RTX 4080 Super',   category:'GPU',         qty:18, price:999  },
+  { id:'STK-004', name:'AMD Radeon RX 7900 XTX',  category:'GPU',         qty:9,  price:899  },
+  { id:'STK-005', name:'G.Skill Trident Z5 32GB', category:'RAM',         qty:65, price:189  },
+  { id:'STK-006', name:'Corsair Vengeance 64GB',  category:'RAM',         qty:28, price:249  },
+  { id:'STK-007', name:'Samsung 990 Pro 2TB',     category:'Storage',     qty:30, price:229  },
+  { id:'STK-008', name:'WD Black SN850X 4TB',     category:'Storage',     qty:22, price:319  },
+  { id:'STK-009', name:'ASUS ROG Maximus Z790',   category:'Motherboard', qty:14, price:599  },
+  { id:'STK-010', name:'Corsair RM1000x',         category:'PSU',         qty:27, price:185  },
+];
+
+function showStockPanel(mode) {
+  const panel = document.getElementById('stock-panel');
+  panel.style.display = 'block';
+  setTimeout(() => panel.scrollIntoView({ behavior:'smooth', block:'nearest' }), 50);
+
+  const rows = stockData.map(s => {
+    const cls = s.qty > 20 ? 'badge-green' : s.qty > 5 ? 'badge-yellow' : 'badge-red';
+    const lbl = s.qty > 20 ? 'In Stock'   : s.qty > 5 ? 'Low Stock'   : 'Critical';
+    return `<tr>
+      <td>${s.id}</td><td>${s.name}</td><td>${s.category}</td>
+      <td>${s.qty}</td><td>$${s.price}</td>
+      <td><span class="badge ${cls}">${lbl}</span></td>
+    </tr>`;
+  }).join('');
+
+  const opts = stockData.map(s => `<option value="${s.id}">${s.id} — ${s.name}</option>`).join('');
+  const closeBtn = `<button class="tiny-button border-button" onclick="closePanel()">✕ Close</button>`;
+
+  if (mode === 'view') {
+    panel.innerHTML = `
+      <div class="sp-header"><h3>📦 All Stock Records</h3>${closeBtn}</div>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>ID</th><th>Product</th><th>Category</th><th>Qty</th><th>Price</th><th>Status</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+  }
+
+  else if (mode === 'insert') {
+    panel.innerHTML = `
+      <div class="sp-header"><h3>➕ Insert New Stock</h3>${closeBtn}</div>
+      <form class="sp-form" onsubmit="handleInsert(event)">
+        <div class="flex-row">
+          <div>
+            <label for="ins-name">Product Name</label>
+            <input type="text" id="ins-name" placeholder="e.g. RTX 5090" required>
+          </div>
+          <div>
+            <label for="ins-cat">Category</label>
+            <div class="select-container">
+              <select id="ins-cat">
+                <option>CPU</option><option>GPU</option><option>RAM</option>
+                <option>Storage</option><option>Motherboard</option><option>PSU</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="flex-row">
+          <div>
+            <label for="ins-qty">Quantity</label>
+            <input type="number" id="ins-qty" placeholder="e.g. 50" min="0" required>
+          </div>
+          <div>
+            <label for="ins-price">Price ($)</label>
+            <input type="number" id="ins-price" placeholder="e.g. 1299" min="0" step="0.01" required>
+          </div>
+        </div>
+        <div>
+          <label for="ins-desc">Description</label>
+          <textarea id="ins-desc" placeholder="Brief product description..."></textarea>
+        </div>
+        <button type="submit">➕ Add to Stock</button>
+      </form>`;
+  }
+
+  else if (mode === 'update') {
+    panel.innerHTML = `
+      <div class="sp-header"><h3>✏️ Update Stock</h3>${closeBtn}</div>
+      <form class="sp-form" onsubmit="handleUpdate(event)">
+        <div>
+          <label for="upd-id">Select Product</label>
+          <div class="select-container">
+            <select id="upd-id" onchange="fillUpdateForm()">
+              <option value="">-- Select a product --</option>${opts}
+            </select>
+          </div>
+        </div>
+        <div class="flex-row">
+          <div>
+            <label for="upd-name">Product Name</label>
+            <input type="text" id="upd-name" placeholder="Name">
+          </div>
+          <div>
+            <label for="upd-qty">Quantity</label>
+            <input type="number" id="upd-qty" placeholder="Qty" min="0">
+          </div>
+        </div>
+        <div>
+          <label for="upd-price">Price ($)</label>
+          <input type="number" id="upd-price" placeholder="Price" min="0" step="0.01">
+        </div>
+        <button type="submit">✏️ Save Changes</button>
+      </form>`;
+  }
+
+  else if (mode === 'delete') {
+    panel.innerHTML = `
+      <div class="sp-header"><h3>🗑️ Delete Stock</h3>${closeBtn}</div>
+      <form class="sp-form" onsubmit="handleDelete(event)">
+        <div>
+          <label for="del-id">Select Product to Delete</label>
+          <div class="select-container">
+            <select id="del-id">
+              <option value="">-- Select a product --</option>${opts}
+            </select>
+          </div>
+        </div>
+        <div class="delete-warning">
+          ⚠️ This action is permanent and cannot be undone. Please confirm before proceeding.
+        </div>
+        <button type="submit" class="danger-button">🗑️ Delete Stock Item</button>
+      </form>`;
+  }
+}
+
+function closePanel() {
+  document.getElementById('stock-panel').style.display = 'none';
+}
+
+function handleInsert(e) {
+  e.preventDefault();
+  const name = document.getElementById('ins-name').value;
+  showToast('✅ "' + name + '" added to stock!');
+  closePanel();
+}
+
+function fillUpdateForm() {
+  const id   = document.getElementById('upd-id').value;
+  const item = stockData.find(s => s.id === id);
+  if (item) {
+    document.getElementById('upd-name').value  = item.name;
+    document.getElementById('upd-qty').value   = item.qty;
+    document.getElementById('upd-price').value = item.price;
+  }
+}
+
+function handleUpdate(e) {
+  e.preventDefault();
+  if (!document.getElementById('upd-id').value) {
+    showToast('⚠️ Please select a product first.'); return;
+  }
+  showToast('✅ Stock record updated successfully!');
+  closePanel();
+}
+
+function handleDelete(e) {
+  e.preventDefault();
+  const id = document.getElementById('del-id').value;
+  if (!id) { showToast('⚠️ Please select a product to delete.'); return; }
+  const item = stockData.find(s => s.id === id);
+  showToast('🗑️ "' + item.name + '" removed from stock.');
+  closePanel();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CHARTS
+═══════════════════════════════════════════════════════════ */
+const COLORS = ['#2563eb','#ff6b35','#10b981','#f59e0b','#8b5cf6','#ec4899'];
+const LABELS = ['CPU','GPU','RAM','Storage','Motherboard','PSU'];
+const QTY    = [75, 27, 93, 52, 14, 27];
+
+window.addEventListener('DOMContentLoaded', () => {
+
+  /* Bar Chart */
+  new Chart(document.getElementById('stockBarChart'), {
+    type: 'bar',
+    data: {
+      labels: LABELS,
+      datasets: [{
+        label: 'Units in Stock',
+        data: QTY,
+        backgroundColor: COLORS,
+        borderRadius: 8,
+        borderSkipped: false,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.06)' } },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+
+  /* Doughnut Chart */
+  new Chart(document.getElementById('stockDoughnutChart'), {
+    type: 'doughnut',
+    data: {
+      labels: LABELS,
+      datasets: [{
+        data: QTY,
+        backgroundColor: COLORS,
+        hoverOffset: 12,
+        borderWidth: 3,
+      }]
+    },
+    options: {
+      responsive: true,
+      cutout: '62%',
+      plugins: {
+        legend: { position:'bottom', labels: { padding:16, font:{ size:12 } } }
+      }
+    }
+  });
+
+  /* Line Chart */
+  new Chart(document.getElementById('salesLineChart'), {
+    type: 'line',
+    data: {
+      labels: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+      datasets: [{
+        label: 'Revenue ($)',
+        data: [12400,18900,14200,22000,19500,27000,24500,31000,28000,33500,29000,41000],
+        borderColor: '#2563eb',
+        backgroundColor: 'rgba(37,99,235,0.10)',
+        tension: 0.4,
+        fill: true,
+        pointBackgroundColor: '#2563eb',
+        pointRadius: 5,
+        pointHoverRadius: 8,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: {
+          beginAtZero: false,
+          grid: { color: 'rgba(0,0,0,0.06)' },
+          ticks: { callback: v => '$' + (v/1000).toFixed(0) + 'k' }
+        },
+        x: { grid: { display: false } }
+      }
+    }
+  });
+
+});
+</script>
+</body>
+</html>

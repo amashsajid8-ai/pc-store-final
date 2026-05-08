@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="CoreMart — Your one-stop shop for CPUs, GPUs, RAM, Storage and all computer components at the best prices.">
+  <title>CoreMart — Computer Parts Store</title>
+  <link rel="stylesheet" href="cssFile/globalStyles.css">
+</head>
+
+<body>
+
+  <!-- ═══════════════ NAVBAR ═══════════════ -->
+  <nav>
+    <a href="index.html" id="logo">⚡ CoreMart</a>
+
+    <ul id="nav-menu">
+      <li><a href="index.html">Home</a></li>
+
+      <li class="dropdown">
+        <a href="pages/products.html">Products ▾</a>
+
+        <ul class="dropdown-menu">
+          <li><a href="pages/products.html?cat=cpu">CPUs</a></li>
+          <li><a href="pages/products.html?cat=gpu">GPUs</a></li>
+          <li><a href="pages/products.html?cat=ram">RAM</a></li>
+          <li><a href="pages/products.html?cat=storage">Storage</a></li>
+          <li><a href="pages/products.html?cat=motherboard">Motherboards</a></li>
+          <li><a href="pages/products.html?cat=psu">Power Supplies</a></li>
+        </ul>
+      </li>
+
+      <!-- <li><a href="pages/compare.html">Compare</a></li> -->
+      <li><a href="pages/services.html">Services</a></li>
+      <li><a href="pages/contact.html">Contact</a></li>
+      <li><a href="pages/dashboard.html">Dashboard</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <a href="pages/cart.html">
+        🛒 <span id="cart-badge"></span>
+      </a>
+
+      <button id="theme-btn" class="border-button sm-button" onclick="toggleDarkMode()">
+        🌙 Dark
+      </button>
+
+      <a href="pages/login.html">
+        <button class="sm-button">Login</button>
+      </a>
+
+      <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section class="hero-section index-hero">
+    <h1>Build Your Dream PC with <span>CoreMart</span></h1>
+
+    <p>
+      Premium CPUs, GPUs, RAM, Storage &amp; more — fast delivery,
+      best prices, expert support.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="pages/products.html">
+        <button class="lg-button">Shop Now 🚀</button>
+      </a>
+
+      <a href="pages/compare.html">
+        <button class="lg-button border-button">Compare Parts</button>
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CATEGORIES ═══════════════ -->
+  <div class="card-container">
+
+    <div class="card">
+      <img src="/sources/img1.png" alt="CPU">
+      <h3>CPUs</h3>
+      <p>Intel &amp; AMD processors</p>
+
+      <a href="pages/products.html?cat=cpu">
+        <button class="sm-button">Shop CPUs</button>
+      </a>
+    </div>
+
+    <div class="card">
+      <img src="/sources/img2.png" alt="GPU">
+      <h3>GPUs</h3>
+      <p>NVIDIA &amp; AMD graphics cards</p>
+
+      <a href="pages/products.html?cat=gpu">
+        <button class="sm-button">Shop GPUs</button>
+      </a>
+    </div>
+
+    <div class="card">
+      <img src="/sources/img3.png" alt="RAM">
+      <h3>RAM</h3>
+      <p>DDR4 &amp; DDR5 memory kits</p>
+
+      <a href="pages/products.html?cat=ram">
+        <button class="sm-button">Shop RAM</button>
+      </a>
+    </div>
+
+    <div class="card">
+      <img src="/sources/img4.png" alt="Storage">
+      <h3>Storage</h3>
+      <p>NVMe SSDs &amp; HDDs</p>
+
+      <a href="pages/products.html?cat=storage">
+        <button class="sm-button">Shop Storage</button>
+      </a>
+    </div>
+
+    <div class="card">
+      <img src="/sources/img5.png" alt="Motherboard">
+      <h3>Motherboards</h3>
+      <p>ATX, mATX &amp; ITX boards</p>
+
+      <a href="pages/products.html?cat=motherboard">
+        <button class="sm-button">Shop MBs</button>
+      </a>
+    </div>
+
+    <div class="card">
+      <img src="/sources/img6.png" alt="PSU">
+      <h3>Power Supplies</h3>
+      <p>80+ Gold &amp; Platinum PSUs</p>
+
+      <a href="pages/products.html?cat=psu">
+        <button class="sm-button">Shop PSUs</button>
+      </a>
+    </div>
+
+  </div>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer>
+    <div class="footer-container">
+
+      <div>
+        <h1>⚡ CoreMart</h1>
+        <p>Your trusted source for premium computer components since 2018.</p>
+      </div>
+
+      <div>
+        <h2>Shop</h2>
+        <a href="pages/products.html?cat=cpu">CPUs</a>
+        <a href="pages/products.html?cat=gpu">GPUs</a>
+        <a href="pages/products.html?cat=ram">RAM</a>
+        <a href="pages/products.html?cat=storage">Storage</a>
+      </div>
+
+      <div>
+        <h2>Company</h2>
+        <a href="pages/about.html">About Us</a>
+        <a href="pages/services.html">Services</a>
+        <a href="pages/contact.html">Contact</a>
+      </div>
+
+      <div>
+        <h2>Account</h2>
+        <a href="pages/login.html">Login</a>
+        <a href="pages/signup.html">Sign Up</a>
+        <a href="pages/dashboard.html">Dashboard</a>
+        <a href="pages/cart.html">Cart</a>
+      </div>
+
+    </div>
+
+    <p>© 2026 CoreMart. All rights reserved.</p>
+  </footer>
+
+  <script src="jsFile/jsFunctions.js"></script>
+</body>
+</html>

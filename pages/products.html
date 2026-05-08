@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shop CPUs, GPUs, RAM, Storage, Motherboards and PSUs at CoreMart. Filter by category, brand and price.">
+  <title>Products — CoreMart</title>
+  <link rel="stylesheet" href="../cssFile/globalStyles.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="../index.html" id="logo">⚡ CoreMart</a>
+  <ul id="nav-menu">
+    <li><a href="../index.html">Home</a></li>
+    <li class="dropdown">
+      <a href="products.html">Products ▾</a>
+      <ul class="dropdown-menu">
+        <li><a href="products.html?cat=cpu">CPUs</a></li>
+        <li><a href="products.html?cat=gpu">GPUs</a></li>
+        <li><a href="products.html?cat=ram">RAM</a></li>
+        <li><a href="products.html?cat=storage">Storage</a></li>
+        <li><a href="products.html?cat=motherboard">Motherboards</a></li>
+        <li><a href="products.html?cat=psu">Power Supplies</a></li>
+      </ul>
+    </li>
+    <!-- <li><a href="compare.html">Compare</a></li> -->
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+  </ul>
+  <div>
+    <a href="cart.html">🛒 <span id="cart-badge"></span></a>
+    <button id="theme-btn" class="border-button sm-button" onclick="toggleDarkMode()">🌙 Dark</button>
+    <a href="login.html"><button class="sm-button">Login</button></a>
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  </div>
+</nav>
+
+<div class="page">
+  <h1>All Products</h1>
+  <p>Browse our full range of premium computer components</p>
+
+  <!-- FILTER BAR -->
+  <div class="filter-bar">
+    <div>
+      <label for="filter-cat">Category</label>
+      <div class="select-container">
+        <select id="filter-cat" onchange="filterProducts()">
+          <option value="all">All Categories</option>
+          <option value="cpu">CPU</option>
+          <option value="gpu">GPU</option>
+          <option value="ram">RAM</option>
+          <option value="storage">Storage</option>
+          <option value="motherboard">Motherboard</option>
+          <option value="psu">PSU</option>
+        </select>
+      </div>
+    </div>
+    <div>
+      <label for="filter-brand">Brand</label>
+      <div class="select-container">
+        <select id="filter-brand" onchange="filterProducts()">
+          <option value="all">All Brands</option>
+          <option value="Intel">Intel</option>
+          <option value="AMD">AMD</option>
+          <option value="NVIDIA">NVIDIA</option>
+          <option value="Samsung">Samsung</option>
+          <option value="Corsair">Corsair</option>
+          <option value="ASUS">ASUS</option>
+          <option value="G.Skill">G.Skill</option>
+        </select>
+      </div>
+    </div>
+    <div>
+      <label for="filter-price">Max Price: $<span id="price-label">1500</span></label>
+      <input type="range" id="filter-price" min="50" max="1600" value="1600" step="50"
+             oninput="document.getElementById('price-label').textContent=this.value;filterProducts()">
+    </div>
+    <div class="filter-actions">
+      <button class="sm-button" onclick="filterProducts()">Apply</button>
+      <button class="sm-button border-button" onclick="resetFilters()">Reset</button>
+    </div>
+  </div>
+  <p id="result-count">Showing all products</p>
+
+  <!-- PRODUCT GRID -->
+  <div class="card-container" id="product-grid">
+
+  <div class="card product-card" data-cat="cpu" data-brand="Intel" data-price="579">
+    <div class="product-icon">
+      <img src="/sources/img1.png" alt="Intel Core i9">
+    </div>
+    <h3>Intel Core i9-13900K</h3>
+    <p class="product-spec">24 Cores · 5.8GHz Boost · LGA1700</p>
+    <p class="product-price">$579.00</p>
+    <div class="product-actions">
+      <button class="tiny-button" onclick="addToCart('cpu-i9-13900k','Intel Core i9-13900K',579)">Add</button>
+      <a href="product-detail.html?id=cpu-i9-13900k"><button class="tiny-button border-button">View</button></a>
+    </div>
+  </div>
+
+  <div class="card product-card" data-cat="cpu" data-brand="AMD" data-price="549">
+    <div class="product-icon">
+      <img src="/sources/img2.png" alt="AMD Ryzen 9">
+    </div>
+    <h3>AMD Ryzen 9 7950X</h3>
+    <p class="product-spec">16 Cores · 5.7GHz Boost · AM5</p>
+    <p class="product-price">$549.00</p>
+    <div class="product-actions">
+      <button class="tiny-button" onclick="addToCart('cpu-r9-7950x','AMD Ryzen 9 7950X',549)">Add</button>
+      <a href="product-detail.html"><button class="tiny-button border-button">View</button></a>
+    </div>
+  </div>
+
+  <div class="card product-card" data-cat="cpu" data-brand="Intel" data-price="279">
+    <div class="product-icon">
+      <img src="/sources/img3.png" alt="Intel Core i5">
+    </div>
+    <h3>Intel Core i5-13600K</h3>
+    <p class="product-spec">14 Cores · 5.1GHz Boost · LGA1700</p>
+    <p class="product-price">$279.00</p>
+    <div class="product-actions">
+      <button class="tiny-button" onclick="addToCart('cpu-i5-13600k','Intel Core i5-13600K',279)">Add</button>
+      <a href="product-detail.html"><button class="tiny-button border-button">View</button></a>
+    </div>
+  </div>
+
+  <div class="card product-card" data-cat="gpu" data-brand="NVIDIA" data-price="1599">
+    <div class="product-icon">
+      <img src="/sources/img4.png" alt="RTX 4090">
+    </div>
+    <h3>NVIDIA RTX 4090</h3>
+    <p class="product-spec">24GB GDDR6X · 2.52GHz · PCIe 4.0</p>
+    <p class="product-price">$1,599.00</p>
+    <div class="product-actions">
+      <button class="tiny-button" onclick="addToCart('gpu-rtx4090','NVIDIA RTX 4090',1599)">Add</button>
+      <a href="product-detail.html"><button class="tiny-button border-button">View</button></a>
+    </div>
+  </div>
+
+  <div class="card product-card" data-cat="gpu" data-brand="NVIDIA" data-price="999">
+    <div class="product-icon">
+      <img src="/sources/img5.png" alt="RTX 4080">
+    </div>
+    <h3>NVIDIA RTX 4080 Super</h3>
+    <p class="product-spec">16GB GDDR6X · 2.55GHz · PCIe 4.0</p>
+    <p class="product-price">$999.00</p>
+    <div class="product-actions">
+      <button class="tiny-button" onclick="addToCart('gpu-rtx4080s','NVIDIA RTX 4080 Super',999)">Add</button>
+      <a href="product-detail.html"><button class="tiny-button border-button">View</button></a>
+    </div>
+  </div>
+
+  <div class="card product-card" data-cat="gpu" data-brand="AMD" data-price="699">
+    <div class="product-icon">
+      <img src="/sources/img6.png" alt="RX 7900 XTX">
+    </div>
+    <h3>AMD Radeon RX 7900 XTX</h3>
+    <p class="product-spec">24GB GDDR6 · 2.5GHz · PCIe 4.0</p>
+    <p class="product-price">$699.00</p>
+    <div class="product-actions">
+      <button class="tiny-button" onclick="addToCart('gpu-rx7900xtx','AMD RX 7900 XTX',699)">Add</button>
+      <a href="product-detail.html"><button class="tiny-button border-button">View</button></a>
+    </div>
+  </div>
+
+  <div class="card product-card" data-cat="ram" data-brand="G.Skill" data-price="189">
+    <div class="product-icon">
+      <img src="/sources/img4.png" alt="RAM">
+    </div>
+    <h3>G.Skill Trident Z5 32GB</h3>
+    <p class="product-spec">DDR5-6000 · CL36 · 2×16GB Kit</p>
+    <p class="product-price">$189.00</p>
+    <div class="product-actions">
+      <button class="tiny-button" onclick="addToCart('ram-tridentz5','G.Skill Trident Z5 32GB',189)">Add</button>
+      <a href="product-detail.html"><button class="tiny-button border-button">View</button></a>
+    </div>
+  </div>
+
+  <div class="card product-card" data-cat="ram" data-brand="Corsair" data-price="129">
+    <div class="product-icon">
+      <img src="/sources/img3.png" alt="Corsair RAM">
+    </div>
+    <h3>Corsair Vengeance 64GB</h3>
+    <p class="product-spec">DDR5-5200 · CL38 · 2×32GB Kit</p>
+    <p class="product-price">$129.00</p>
+    <div class="product-actions">
+      <button class="tiny-button" onclick="addToCart('ram-vengeance64','Corsair Vengeance 64GB',129)">Add</button>
+      <a href="product-detail.html"><button class="tiny-button border-button">View</button></a>
+    </div>
+  </div>
+
+  <div class="card product-card" data-cat="storage" data-brand="Samsung" data-price="229">
+    <div class="product-icon">
+      <img src="/sources/img6.png" alt="Samsung SSD">
+    </div>
+    <h3>Samsung 990 Pro 2TB</h3>
+    <p class="product-spec">NVMe PCIe 4.0 · 7,450 MB/s Read</p>
+    <p class="product-price">$229.00</p>
+    <div class="product-actions">
+      <button class="tiny-button" onclick="addToCart('ssd-990pro-2tb','Samsung 990 Pro 2TB',229)">Add</button>
+      <a href="product-detail.html"><button class="tiny-button border-button">View</button></a>
+    </div>
+  </div>
+
+  <div class="card product-card" data-cat="storage" data-brand="Samsung" data-price="119">
+    <div class="product-icon">
+      <img src="/sources/img2.png" alt="Samsung SSD">
+    </div>
+    <h3>Samsung 870 EVO 1TB</h3>
+    <p class="product-spec">SATA SSD · 560 MB/s Read · 2.5"</p>
+    <p class="product-price">$119.00</p>
+    <div class="product-actions">
+      <button class="tiny-button" onclick="addToCart('ssd-870evo','Samsung 870 EVO 1TB',119)">Add</button>
+      <a href="product-detail.html"><button class="tiny-button border-button">View</button></a>
+    </div>
+  </div>
+
+  <div class="card product-card" data-cat="motherboard" data-brand="ASUS" data-price="599">
+    <div class="product-icon">
+      <img src="/sources/img1.png" alt="Motherboard">
+    </div>
+    <h3>ASUS ROG Maximus Z790</h3>
+    <p class="product-spec">ATX · LGA1700 · DDR5 · Wi-Fi 6E</p>
+    <p class="product-price">$599.00</p>
+    <div class="product-actions">
+      <button class="tiny-button" onclick="addToCart('mb-rogz790','ASUS ROG Maximus Z790',599)">Add</button>
+      <a href="product-detail.html"><button class="tiny-button border-button">View</button></a>
+    </div>
+  </div>
+
+  <div class="card product-card" data-cat="psu" data-brand="Corsair" data-price="185">
+    <div class="product-icon">
+      <img src="/sources/img5.png" alt="Power Supply">
+    </div>
+    <h3>Corsair RM1000x 1000W</h3>
+    <p class="product-spec">80+ Gold · Fully Modular · ATX</p>
+    <p class="product-price">$185.00</p>
+    <div class="product-actions">
+      <button class="tiny-button" onclick="addToCart('psu-rm1000x','Corsair RM1000x 1000W',185)">Add</button>
+      <a href="product-detail.html"><button class="tiny-button border-button">View</button></a>
+    </div>
+  </div>
+
+</div>
+<!-- FOOTER -->
+<footer>
+  <div class="footer-container">
+    <div><h1>⚡ CoreMart</h1><p>Your trusted source for premium PC components.</p></div>
+    <div><h2>Categories</h2><a href="products.html?cat=cpu">CPUs</a><a href="products.html?cat=gpu">GPUs</a><a href="products.html?cat=ram">RAM</a><a href="products.html?cat=storage">Storage</a></div>
+    <div><h2>Account</h2><a href="login.html">Login</a><a href="signup.html">Sign Up</a><a href="dashboard.html">Dashboard</a><a href="cart.html">Cart</a></div>
+  </div>
+  <p>© 2026 CoreMart. All rights reserved.</p>
+</footer>
+
+<script src="../jsFile/jsFunctions.js"></script>
+<script>
+/* Pre-filter from URL query param */
+window.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const cat = params.get('cat');
+  if (cat) {
+    const sel = document.getElementById('filter-cat');
+    if (sel) sel.value = cat;
+    filterProducts();
+  }
+});
+</script>
+</body>
+</html>
